@@ -1,0 +1,615 @@
+/* Dimio website. Brand colours mirror src/styles/theme.css in the app.
+   The purple-to-coral gradient is only used as a background surface, never on buttons. */
+
+@font-face {
+  font-family: "Plein";
+  src: url("fonts/Plein-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --primary: #7c3aed;
+  --primary-dark: #630ed4;
+  --primary-soft: #ede0ff;
+  --coral: #ff6b6b;
+  --surface: #f7f9fb;
+  --card: #ffffff;
+  --ink: #191c1e;
+  --muted: #4a4455;
+  --line: #ccc3d8;
+  --link: #630ed4;
+  --radius: 1.25rem;
+  --wrap: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #111118;
+    --card: #1a1a24;
+    --ink: #f1f1f6;
+    --muted: #b9b5c6;
+    --line: #34344a;
+    --primary-soft: #2a1a4d;
+    --link: #c9b0ff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 0.35rem;
+}
+
+.hero a:focus-visible,
+.cta a:focus-visible {
+  outline-color: #fff;
+}
+
+.container {
+  width: min(var(--wrap), 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: #fff;
+  color: #000;
+}
+
+.skip:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+/* ---------- Hero and page headers ---------- */
+
+.hero,
+.page-head {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-dark) 55%, var(--coral) 100%);
+  color: #fff;
+}
+
+.hero a,
+.page-head a {
+  color: #fff;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+}
+
+.logo-tile {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.8rem;
+  background: #fff;
+}
+
+.logo-tile img {
+  width: 1.8rem;
+  height: auto;
+}
+
+.wordmark {
+  font-family: "Plein", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+}
+
+.chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.nav-links a {
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 40rem) {
+  .nav-links {
+    display: none;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: 1.5rem 4rem;
+}
+
+@media (min-width: 56rem) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    padding-block: 3rem 5rem;
+  }
+}
+
+h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.3rem, 1.2rem + 4.6vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+}
+
+.fine {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.store {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 9.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0.9rem;
+  background: #191c1e;
+  color: #fff;
+  line-height: 1.25;
+}
+
+.store small {
+  font-size: 0.75rem;
+}
+
+.store strong {
+  font-size: 1.15rem;
+}
+
+.phone {
+  width: min(17rem, 100%);
+  margin: 0 auto;
+  border: 0.55rem solid #0d0d12;
+  border-radius: 2.4rem;
+  background: #0d0d12;
+  box-shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.section h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.sub {
+  max-width: 40rem;
+  margin: 0 0 2.25rem;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.card h3 {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  .icon {
+    color: #d9c7ff;
+  }
+}
+
+.icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.steps {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 4.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.25rem;
+  top: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--primary-dark);
+  color: #fff;
+  font-weight: 700;
+}
+
+.steps h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.15rem;
+}
+
+.steps p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.shots {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0.5rem 0.25rem 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.shots figure {
+  flex: 0 0 15rem;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.shots figcaption {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+@media (min-width: 64rem) {
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 1.5rem;
+    overflow: visible;
+  }
+
+  .shots figure {
+    width: min(17rem, 100%);
+    justify-self: center;
+  }
+}
+
+.band {
+  background: var(--primary-soft);
+}
+
+.band blockquote {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+  font-size: clamp(1.3rem, 1rem + 1.4vw, 1.9rem);
+  line-height: 1.4;
+}
+
+.faq details {
+  margin-bottom: 0.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--link);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "\2013";
+}
+
+.faq details p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.cta {
+  background: var(--primary-dark);
+  color: #fff;
+  text-align: center;
+}
+
+.cta h2 {
+  margin: 0 0 0.5rem;
+}
+
+.cta .sub {
+  margin-inline: auto;
+  color: #fff;
+}
+
+.cta .stores {
+  justify-content: center;
+}
+
+.cta a {
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Text pages (privacy policy, delete account) ---------- */
+
+.page-head h1 {
+  margin: 0;
+  padding-bottom: 2.25rem;
+  font-size: clamp(1.9rem, 1.3rem + 2.6vw, 2.8rem);
+}
+
+.prose {
+  max-width: 44rem;
+  padding-block: 2.5rem 4rem;
+}
+
+.prose h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.prose p,
+.prose li {
+  margin: 0.5rem 0;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+}
+
+.box {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.prose table {
+  width: 100%;
+  margin: 0.75rem 0;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--primary-soft);
+}
+
+mark.todo {
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: #ffe58f;
+  color: #1a1a1a;
+}
+
+/* Tables turn into stacked cards on narrow screens so nothing is squeezed. */
+@media (max-width: 40rem) {
+  .prose table,
+  .prose tbody,
+  .prose tr,
+  .prose td {
+    display: block;
+  }
+
+  .prose thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .prose tr {
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--card);
+  }
+
+  .prose td {
+    padding: 0.4rem 0;
+    border: 0;
+  }
+
+  .prose td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
