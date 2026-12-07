@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Email confirmation — Dimio</title>
+<meta name="theme-color" content="#630ed4">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Plein-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .open-app a {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    border-radius: 0.9rem;
+    background: var(--primary-dark);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="page-head">
+  <div class="container">
+    <nav class="topbar" aria-label="Main">
+      <a class="brand" href="../">
+        <span class="logo-tile"><img src="../assets/logo.svg" alt="" width="410" height="414"></span>
+        <span class="wordmark">Dimio</span>
+        <span class="chip">Ordbok</span>
+      </a>
+    </nav>
+    <h1 id="title">Email confirmation</h1>
+  </div>
+</header>
+
+<main id="main" class="container prose">
+  <!-- Supabase sends people here after they open a link in an account email.
+       The script below picks the section from the address it arrives with. -->
+
+  <section data-state="unknown">
+    <p>To confirm your email address, open the link in the email we sent you.</p>
+    <p>Already done that? Open Dimio, go to the <strong>Profile</strong> tab and sign in.</p>
+  </section>
+
+  <section data-state="confirmed" data-title="Your email is confirmed" hidden>
+    <p>Your Dimio account is ready. You can close this page.</p>
+    <h2>Next: sign in to the app</h2>
+    <p class="open-app" hidden><a href="com.dimio.app://open">Open Dimio</a></p>
+    <ol>
+      <li>Open <strong>Dimio</strong> and go to the <strong>Profile</strong> tab.</li>
+      <li>Tap <strong>Already have an account? Sign in</strong>.</li>
+      <li>Use the email and password you just chose.</li>
+    </ol>
+    <p>If Profile already shows your email address, you are signed in and there is nothing else to do.</p>
+  </section>
+
+  <section data-state="failed" data-title="This link didn't work" hidden>
+    <p>The link has expired or has already been used.</p>
+    <p class="open-app" hidden><a href="com.dimio.app://open">Open Dimio</a></p>
+    <h2>Try signing in first</h2>
+    <p>If you opened this link before, your email may already be confirmed. In Dimio, go to <strong>Profile</strong>, tap <strong>Already have an account? Sign in</strong> and use your email and password.</p>
+    <h2>If signing in fails, get a new link</h2>
+    <ol>
+      <li>In Dimio, go to <strong>Profile</strong> and tap <strong>Create account</strong>.</li>
+      <li>Enter the same email address and choose a <strong>new password</strong>.</li>
+      <li>Open the newest email from us and tap its link soon, because it expires.</li>
+    </ol>
+  </section>
+
+  <p>Still stuck? Email <a href="mailto:support@dimio.app?subject=Dimio%20email%20confirmation">support@dimio.app</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container row">
+    <span>Questions? Email <a href="mailto:support@dimio.app">support@dimio.app</a>.</span>
+    <ul>
+      <li><a href="../">Home</a></li>
+      <li><a href="../privacy/">Privacy policy</a></li>
+      <li><a href="../delete-account/">Delete your account</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var hash = new URLSearchParams(location.hash.slice(1));
+  var query = new URLSearchParams(location.search);
+  function has(name) { return hash.has(name) || query.has(name); }
+
+  var state = has("error") || has("error_code") ? "failed"
+    : has("access_token") ? "confirmed"
+    : (history.state && history.state.dimio) || "unknown";
+
+  // The address can carry sign-in tokens. This page never reads or stores
+  // them, so drop them from the address bar and history straight away.
+  if (location.hash || location.search) {
+    history.replaceState({ dimio: state }, "", location.pathname);
+  }
+
+  // The button uses the app's own link scheme, which only works on a device
+  // that can run the Android app, so keep it hidden everywhere else.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelectorAll(".open-app").forEach(function (el) { el.hidden = false; });
+  }
+
+  var shown = document.querySelector('[data-state="' + state + '"]');
+  if (!shown || state === "unknown") return;
+  document.querySelector('[data-state="unknown"]').hidden = true;
+  shown.hidden = false;
+  document.getElementById("title").textContent = shown.dataset.title;
+  document.title = shown.dataset.title + " — Dimio";
+})();
+</script>
+</body>
+</html>
