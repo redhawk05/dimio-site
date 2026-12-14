@@ -104,8 +104,8 @@
   }
 
   // The button uses the app's own link scheme, which only works on a device
-  // that can run the Android app, so keep it hidden everywhere else.
-  if (/Android/i.test(navigator.userAgent)) {
+  // that can run the app (Android or iPhone), so keep it hidden elsewhere.
+  if (/Android|iPhone/i.test(navigator.userAgent)) {
     document.querySelectorAll(".open-app").forEach(function (el) { el.hidden = false; });
   }
 
