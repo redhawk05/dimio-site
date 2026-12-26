@@ -242,6 +242,14 @@ h1 {
   line-height: 1.25;
 }
 
+a.store {
+  text-decoration: none;
+}
+
+a.store:hover {
+  background: #2d3033;
+}
+
 .store small {
   font-size: 0.75rem;
 }
